@@ -1,5 +1,5 @@
 ﻿using LolDomainApp.Models;
-namespace LolUseCasesApp.Repositories
+namespace LolUseCasesApp.Champions.Repositories
 {
     public interface IChampionRepository
     {
