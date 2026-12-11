@@ -1,0 +1,6 @@
+@LolWebApiApp_HostAddress = http://localhost:5234
+
+GET {{LolWebApiApp_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,6 @@
+@LolDomainApi_HostAddress = http://localhost:5102
+
+GET {{LolDomainApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

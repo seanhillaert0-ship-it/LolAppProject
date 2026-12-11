@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="LolBlazorApp/LolBlazorApp.csproj" />
+  <Project Path="LolDomainApp/LolDomainApp.csproj" />
+  <Project Path="LolInfrastructuresApp/LolInfrastructuresApp.csproj" />
+  <Project Path="LolUseCasesApp/LolUseCasesApp.csproj" />
+  <Project Path="LolWebApiApp/LolWebApiApp.csproj" />
+</Solution>
