@@ -1,8 +1,11 @@
-using LolInfrastructuresApp.Champions.Repositories;
-using LolUseCasesApp.Champions.Repositories;
-using Microsoft.EntityFrameworkCore;
-using LolUseCasesApp.Champions.UseCases;
 using LolInfrastructuresApp;
+using LolInfrastructuresApp.Champions.Repositories;
+using LolInfrastructuresApp.DataDragon;
+using LolUseCasesApp.Champions.DataDragon;
+using LolUseCasesApp.Champions.Repositories;
+using LolUseCasesApp.Champions.UseCases;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -21,6 +24,9 @@ builder.Services.AddScoped<GetAllChampionsUseCase>();
 builder.Services.AddScoped<GetChampionByIdUseCase>();
 builder.Services.AddScoped<GetChampionByRiotIdUseCase>();
 builder.Services.AddScoped<UpdateChampionVideoUseCase>();
+builder.Services.AddHttpClient<IChampionDataDragonClient, RiotChampionDataDragonClient>();
+builder.Services.AddScoped<SyncChampionsFromDataDragonUseCase>();
+
 
 var app = builder.Build();
 
@@ -28,6 +34,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
